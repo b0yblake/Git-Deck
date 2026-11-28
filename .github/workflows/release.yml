@@ -10,6 +10,9 @@ on:
   push:
     tags:
       - 'v[0-9]+.[0-9]+.[0-9]+'
+  # A manual run only builds the .deb and keeps it as a workflow artifact, so
+  # the Linux build can be tried without cutting a release.
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -38,7 +41,7 @@ jobs:
       # Same `sha256sum` format as checksums.mjs, so the release job can append it.
       - name: Checksum the .deb
         working-directory: release
-        run: sha256sum "GitDeck-${GITHUB_REF_NAME#v}-amd64.deb" > deb.sha256
+        run: sha256sum GitDeck-*-amd64.deb > deb.sha256
 
       - uses: actions/upload-artifact@v4
         with:
@@ -49,6 +52,7 @@ jobs:
           if-no-files-found: error
 
   release:
+    if: github.event_name == 'push'
     needs: linux
     runs-on: windows-latest
 
