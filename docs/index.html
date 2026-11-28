@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="GitDeck is a free Windows terminal workspace manager for Git Bash, PowerShell, Command Prompt, and WSL. Arrange, park, and reopen terminal sessions."
+      content="GitDeck is a free terminal workspace manager for Windows and Linux. Run PowerShell, Git Bash, WSL, Bash, Zsh, or Fish side by side, then park and reopen sessions."
     />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="author" content="GitDeck" />
@@ -14,10 +14,10 @@
     <meta property="og:site_name" content="GitDeck" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://b0yblake.github.io/Git-Deck/" />
-    <meta property="og:title" content="GitDeck — Windows Terminal Workspace Manager" />
+    <meta property="og:title" content="GitDeck — Terminal Workspace Manager for Windows &amp; Linux" />
     <meta
       property="og:description"
-      content="Arrange Git Bash, PowerShell, Command Prompt, and WSL side by side. Park sessions without stopping them and reopen complete terminal workspaces."
+      content="Arrange Windows and Linux shells side by side. Park sessions without stopping them and reopen complete terminal workspaces on Windows 10/11 or Linux."
     />
     <meta
       property="og:image"
@@ -31,10 +31,10 @@
       content="GitDeck Windows terminal workspace showing six live terminal sessions"
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="GitDeck — Windows Terminal Workspace Manager" />
+    <meta name="twitter:title" content="GitDeck — Terminal Workspace Manager for Windows &amp; Linux" />
     <meta
       name="twitter:description"
-      content="Arrange, park, and reopen Git Bash, PowerShell, Command Prompt, and WSL sessions in one local-first Windows workspace."
+      content="Arrange, park, and reopen PowerShell, Git Bash, WSL, Bash, Zsh, and Fish sessions in one local-first workspace on Windows or Linux."
     />
     <meta
       name="twitter:image"
@@ -52,7 +52,7 @@
     <link rel="manifest" href="./site.webmanifest" />
     <link rel="preload" as="image" href="./assets/gitdeck-mosaic.png" fetchpriority="high" />
     <link rel="stylesheet" href="./styles.css" />
-    <title>GitDeck — Windows Terminal Workspace Manager</title>
+    <title>GitDeck — Terminal Workspace Manager for Windows &amp; Linux</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -62,7 +62,7 @@
             "@id": "https://b0yblake.github.io/Git-Deck/#website",
             "url": "https://b0yblake.github.io/Git-Deck/",
             "name": "GitDeck",
-            "description": "A free, local-first Windows terminal workspace manager.",
+            "description": "A free, local-first terminal workspace manager for Windows and Linux.",
             "inLanguage": "en"
           },
           {
@@ -71,14 +71,14 @@
             "name": "GitDeck",
             "alternateName": "GitDeck Terminal Workspace Manager",
             "url": "https://b0yblake.github.io/Git-Deck/",
-            "description": "GitDeck organizes Git Bash, PowerShell, Command Prompt, and WSL terminal sessions in reusable visual workspaces on Windows.",
+            "description": "GitDeck organizes Git Bash, PowerShell, Command Prompt, and WSL sessions on Windows, and Bash, Zsh, and Fish sessions on Linux, in reusable visual workspaces.",
             "applicationCategory": "DeveloperApplication",
             "applicationSubCategory": "Terminal workspace manager",
-            "operatingSystem": "Windows 10, Windows 11",
-            "softwareVersion": "0.5.2",
+            "operatingSystem": "Windows 10, Windows 11, Linux",
+            "softwareVersion": "0.5.3",
             "isAccessibleForFree": true,
-            "downloadUrl": "https://github.com/b0yblake/Git-Deck/releases/download/v0.5.2/GitDeck-Setup-0.5.2-x64.exe",
-            "installUrl": "https://github.com/b0yblake/Git-Deck/releases/tag/v0.5.2",
+            "downloadUrl": "https://github.com/b0yblake/Git-Deck/releases/tag/v0.5.3",
+            "installUrl": "https://github.com/b0yblake/Git-Deck/releases/tag/v0.5.3",
             "screenshot": "https://b0yblake.github.io/Git-Deck/assets/gitdeck-mosaic.png",
             "image": "https://b0yblake.github.io/Git-Deck/assets/gitdeck-icon.png",
             "license": "https://opensource.org/license/mit",
@@ -129,7 +129,7 @@
                 "name": "Why is a shell missing?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "GitDeck only lists shells detected in standard Windows locations. Install the shell, restart GitDeck, and check New Terminal again."
+                  "text": "GitDeck only lists shells detected in standard Windows or Linux locations. Install the shell, restart GitDeck, and check New Terminal again."
                 }
               }
             ]
@@ -166,10 +166,7 @@
           >
             GitHub <span aria-hidden="true">↗</span>
           </a>
-          <a
-            class="button button-small"
-            href="https://github.com/b0yblake/Git-Deck/releases/download/v0.5.2/GitDeck-Setup-0.5.2-x64.exe"
-          >
+          <a class="button button-small" href="#install">
             Download
           </a>
           <button
@@ -201,27 +198,30 @@
           <div class="hero-app-icon" aria-hidden="true">
             <img src="./assets/gitdeck-icon.png" alt="" width="512" height="496" />
           </div>
-          <p class="eyebrow"><span class="status-dot"></span> Windows terminal workspace manager</p>
-          <h1>Windows terminals.<br /><span>One workspace.</span></h1>
+          <p class="eyebrow"><span class="status-dot"></span> Terminal workspace manager for Windows &amp; Linux</p>
+          <h1>Every terminal.<br /><span>One workspace.</span></h1>
           <p class="hero-lede">
-            GitDeck runs Git Bash, PowerShell, Command Prompt, and WSL side by
-            side. Park a session without stopping it, then reopen the whole setup
-            in one click.
+            GitDeck runs Git Bash, PowerShell, Command Prompt, and WSL on Windows,
+            or Bash, Zsh, and Fish on Linux, side by side. Park a session without
+            stopping it, then reopen the whole setup in one click.
           </p>
           <div class="hero-actions">
             <a
               class="button button-primary"
-              href="https://github.com/b0yblake/Git-Deck/releases/download/v0.5.2/GitDeck-Setup-0.5.2-x64.exe"
+              href="https://github.com/b0yblake/Git-Deck/releases/download/v0.5.3/GitDeck-Setup-0.5.3-x64.exe"
             >
               <span class="windows-glyph" aria-hidden="true">⊞</span>
               Download for Windows
+            </a>
+            <a class="button button-ghost" href="https://github.com/b0yblake/Git-Deck/releases/download/v0.5.3/GitDeck-0.5.3-amd64.deb">
+              Download for Linux
             </a>
             <a class="button button-ghost" href="#product-tour">
               See it in action <span aria-hidden="true">↓</span>
             </a>
           </div>
           <div class="trust-row" aria-label="Product highlights">
-            <span>v0.5.2 · Windows 10/11 x64</span>
+            <span>v0.5.3 · Windows 10/11 x64 · Linux x64</span>
             <span>No account</span>
             <span>No telemetry</span>
             <span>Free &amp; open source</span>
@@ -338,7 +338,7 @@
         <div class="included-strip reveal">
           <p>Shells detected automatically</p>
           <div>
-            <span>Windows PowerShell</span><span>PowerShell 7</span><span>Command Prompt</span><span>Git Bash</span><span>WSL</span>
+            <span>Windows PowerShell</span><span>PowerShell 7</span><span>Command Prompt</span><span>Git Bash</span><span>WSL</span><span>Bash</span><span>Zsh</span><span>Fish</span>
           </div>
         </div>
       </section>
@@ -370,7 +370,7 @@
           />
           <figcaption>
             <div><span>01</span><strong>Everything visible</strong><p>Know what is running without cycling through tabs.</p></div>
-            <div><span>02</span><strong>Every shell native</strong><p>Use the Windows shells already installed on your machine.</p></div>
+            <div><span>02</span><strong>Every shell native</strong><p>Use the Windows or Linux shells already installed on your machine.</p></div>
             <div><span>03</span><strong>Every setup repeatable</strong><p>Save the blueprint and return to the same structure later.</p></div>
           </figcaption>
         </figure>
@@ -466,20 +466,24 @@
             <p class="section-index light">06 <span>Install</span></p>
             <h2>Download.<br />Open. Get to work.</h2>
             <p>
-              GitDeck runs on Windows 10 and 11 x64. A normal installation needs
-              neither Node.js nor Git.
+              GitDeck runs on Windows 10 and 11 x64 and on x64 Linux distributions
+              based on Debian or Ubuntu. A normal installation needs neither
+              Node.js nor Git.
             </p>
             <div class="install-actions">
               <a
                 class="button button-white"
-                href="https://github.com/b0yblake/Git-Deck/releases/download/v0.5.2/GitDeck-Setup-0.5.2-x64.exe"
+                href="https://github.com/b0yblake/Git-Deck/releases/download/v0.5.3/GitDeck-Setup-0.5.3-x64.exe"
               >
                 <span class="windows-glyph" aria-hidden="true">⊞</span>
-                Download GitDeck 0.5.2
+                Download for Windows
+              </a>
+              <a class="button button-white" href="https://github.com/b0yblake/Git-Deck/releases/download/v0.5.3/GitDeck-0.5.3-amd64.deb">
+                Download for Linux (.deb)
               </a>
               <a
                 class="text-link light-link"
-                href="https://github.com/b0yblake/Git-Deck/releases/tag/v0.5.2"
+                href="https://github.com/b0yblake/Git-Deck/releases/tag/v0.5.3"
               >
                 View release notes <span aria-hidden="true">↗</span>
               </a>
@@ -490,6 +494,7 @@
             <div class="install-tabs" role="tablist" aria-label="Installation options">
               <button type="button" role="tab" aria-selected="true" aria-controls="installer-exe" id="tab-exe" data-install-tab="exe">EXE installer</button>
               <button type="button" role="tab" aria-selected="false" aria-controls="installer-msi" id="tab-msi" data-install-tab="msi">MSI deployment</button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="installer-deb" id="tab-deb" data-install-tab="deb">Linux .deb</button>
             </div>
             <div class="install-option" id="installer-exe" role="tabpanel" aria-labelledby="tab-exe" data-install-panel="exe">
               <p class="recommended"><span></span> Recommended</p>
@@ -502,13 +507,21 @@
             <div class="install-option" id="installer-msi" role="tabpanel" aria-labelledby="tab-msi" data-install-panel="msi" hidden>
               <p>For managed or silent deployments:</p>
               <div class="copy-row">
-                <code>msiexec /i .\GitDeck-Setup-0.5.2-x64.msi /qn</code>
-                <button type="button" data-copy="msiexec /i .\GitDeck-Setup-0.5.2-x64.msi /qn" aria-label="Copy MSI install command">Copy</button>
+                <code>msiexec /i .\GitDeck-Setup-0.5.3-x64.msi /qn</code>
+                <button type="button" data-copy="msiexec /i .\GitDeck-Setup-0.5.3-x64.msi /qn" aria-label="Copy MSI install command">Copy</button>
               </div>
-              <a href="https://github.com/b0yblake/Git-Deck/releases/download/v0.5.2/GitDeck-Setup-0.5.2-x64.msi">Download the MSI package <span aria-hidden="true">↓</span></a>
+              <a href="https://github.com/b0yblake/Git-Deck/releases/download/v0.5.3/GitDeck-Setup-0.5.3-x64.msi">Download the MSI package <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="install-option" id="installer-deb" role="tabpanel" aria-labelledby="tab-deb" data-install-panel="deb" hidden>
+              <p>For Debian, Ubuntu, and distributions based on them:</p>
+              <div class="copy-row">
+                <code>sudo apt install ./GitDeck-0.5.3-amd64.deb</code>
+                <button type="button" data-copy="sudo apt install ./GitDeck-0.5.3-amd64.deb" aria-label="Copy Linux install command">Copy</button>
+              </div>
+              <a href="https://github.com/b0yblake/Git-Deck/releases/download/v0.5.3/GitDeck-0.5.3-amd64.deb">Download the .deb package <span aria-hidden="true">↓</span></a>
             </div>
             <p class="smartscreen-note">
-              <span aria-hidden="true">i</span> GitDeck is not code-signed yet, so SmartScreen may ask for confirmation. Verify the download came from the official release before selecting “Run anyway.”
+              <span aria-hidden="true">i</span> GitDeck is not code-signed yet, so Windows SmartScreen may ask for confirmation. Verify the download came from the official release before selecting “Run anyway.”
             </p>
           </div>
         </div>
@@ -534,7 +547,7 @@
           </details>
           <details>
             <summary>Why is a shell missing?<span>+</span></summary>
-            <p>GitDeck only lists shells detected in standard Windows locations. Install the shell, restart GitDeck, and check New Terminal again.</p>
+            <p>GitDeck only lists shells detected in standard Windows or Linux locations. Install the shell, restart GitDeck, and check New Terminal again.</p>
           </details>
         </div>
       </section>
@@ -550,10 +563,11 @@
           <div class="hero-actions">
             <a
               class="button button-primary"
-              href="https://github.com/b0yblake/Git-Deck/releases/download/v0.5.2/GitDeck-Setup-0.5.2-x64.exe"
+              href="https://github.com/b0yblake/Git-Deck/releases/download/v0.5.3/GitDeck-Setup-0.5.3-x64.exe"
             >
               Download for Windows
             </a>
+            <a class="button button-ghost" href="https://github.com/b0yblake/Git-Deck/releases/download/v0.5.3/GitDeck-0.5.3-amd64.deb">Download for Linux</a>
             <a class="button button-ghost" href="https://github.com/b0yblake/Git-Deck">Star on GitHub <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -564,7 +578,7 @@
       <div class="footer-main">
         <div>
           <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><img src="./assets/gitdeck-icon.png" alt="" width="512" height="496" /></span><span>GitDeck</span></a>
-          <p>All your Windows terminals,<br />visible and ready.</p>
+          <p>All your terminals on Windows<br />and Linux, visible and ready.</p>
         </div>
         <div class="footer-links">
           <div><b>Product</b><a href="#features">Features</a><a href="#privacy">Privacy</a><a href="#install">Install</a></div>
@@ -572,7 +586,7 @@
           <div><b>Project</b><a href="https://github.com/b0yblake/Git-Deck">GitHub</a><a href="https://github.com/b0yblake/Git-Deck/security/advisories/new">Security</a><a href="https://opensource.org/license/mit">MIT License</a></div>
         </div>
       </div>
-      <div class="footer-bottom"><span>© 2026 GitDeck</span><span>v0.5.2 · Windows 10/11 x64</span></div>
+      <div class="footer-bottom"><span>© 2026 GitDeck</span><span>v0.5.3 · Windows 10/11 x64 · Linux x64</span></div>
     </footer>
 
     <script src="./script.js"></script>
