@@ -25,6 +25,7 @@ const { version } = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'))
 const EXE = `GitDeck-Setup-${version}-x64.exe`
 const MSI = `GitDeck-Setup-${version}-x64.msi`
 const CHECKSUMS = `GitDeck-${version}-checksums.txt`
+const DEB = `GitDeck-${version}-amd64.deb`
 
 const sizeOf = (name: string): number => statSync(join(RELEASE, name)).size
 
@@ -48,8 +49,9 @@ test.describe('the release assets', () => {
       match[1] === undefined ? [] : [match[1].replaceAll('$v', version)]
     )
 
-    expect(uploads).toEqual([CHECKSUMS, EXE, MSI])
-    for (const name of uploads) {
+    expect(uploads).toEqual([CHECKSUMS, EXE, MSI, DEB])
+    // The .deb is built by the linux job and downloaded after this suite runs.
+    for (const name of uploads.filter((name) => name !== DEB)) {
       expect(existsSync(join(RELEASE, name)), name).toBe(true)
     }
   })
