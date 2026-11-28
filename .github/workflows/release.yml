@@ -15,7 +15,41 @@ permissions:
   contents: write
 
 jobs:
+  # The .deb has to be built on Linux: make-deb.sh needs dpkg-deb, and
+  # electron-builder packages the Electron binary that npm installed for this
+  # host. It runs the full suite too, so the Linux adapters are tested on Linux.
+  linux:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run ci
+
+      - run: npm run package:deb
+
+      # Same `sha256sum` format as checksums.mjs, so the release job can append it.
+      - name: Checksum the .deb
+        working-directory: release
+        run: sha256sum "GitDeck-${GITHUB_REF_NAME#v}-amd64.deb" > deb.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: linux-deb
+          path: |
+            release/GitDeck-*-amd64.deb
+            release/deb.sha256
+          if-no-files-found: error
+
   release:
+    needs: linux
     runs-on: windows-latest
 
     steps:
@@ -51,6 +85,15 @@ jobs:
       # ran it automatically — this step is where it belongs.
       - run: npm run test:e2e
 
+      - uses: actions/download-artifact@v4
+        with:
+          name: linux-deb
+          path: release
+
+      - name: Add the .deb to the checksums file
+        shell: bash
+        run: cat release/deb.sha256 >> "release/GitDeck-${GITHUB_REF_NAME#v}-checksums.txt"
+
       # Draft first, publish last: assets can only be attached while the
       # release is a draft, and every asset must be in place before the
       # release becomes immutable.
@@ -64,5 +107,6 @@ jobs:
             --title "GitDeck $v" \
             "release/GitDeck-$v-checksums.txt#GitDeck $v checksums" \
             "release/GitDeck-Setup-$v-x64.exe#GitDeck $v Windows x64 EXE Installer" \
-            "release/GitDeck-Setup-$v-x64.msi#GitDeck $v Windows x64 MSI Installer"
+            "release/GitDeck-Setup-$v-x64.msi#GitDeck $v Windows x64 MSI Installer" \
+            "release/GitDeck-$v-amd64.deb#GitDeck $v Linux x64 .deb Package"
           gh release edit "$GITHUB_REF_NAME" --draft=false
