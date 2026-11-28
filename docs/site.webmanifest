@@ -1,7 +1,7 @@
 {
-  "name": "GitDeck — Windows Terminal Workspace Manager",
+  "name": "GitDeck — Terminal Workspace Manager for Windows & Linux",
   "short_name": "GitDeck",
-  "description": "A free, local-first Windows terminal workspace manager.",
+  "description": "A free, local-first terminal workspace manager for Windows and Linux.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

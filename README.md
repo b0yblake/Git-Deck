@@ -4,30 +4,34 @@
 
 # GitDeck
 
-**All your Windows terminals, visible and ready.**
+**All your terminals on Windows and Linux, visible and ready.**
 
-Run Git Bash, PowerShell, Command Prompt, and WSL side by side. Park a session
-without stopping it, then save the whole setup as a workspace you can reopen
-in one click.
+Run Git Bash, PowerShell, Command Prompt, and WSL on Windows, or Bash, Zsh,
+and Fish on Linux, side by side. Park a session without stopping it, then save
+the whole setup as a workspace you can reopen in one click.
 
 <!-- Keep the release tag, app version, asset name, and hashes in sync. -->
-<a href="https://github.com/b0yblake/Git-Deck/releases/download/v0.5.2/GitDeck-Setup-0.5.2-x64.exe">
-  <img src="https://img.shields.io/badge/Download-GitDeck%200.5.2%20for%20Windows-1677FF?style=for-the-badge&logo=windows11&logoColor=white" alt="Download GitDeck 0.5.2 for Windows x64" />
+<a href="https://github.com/b0yblake/Git-Deck/releases/download/v0.5.3/GitDeck-Setup-0.5.3-x64.exe">
+  <img src="https://img.shields.io/badge/Download-GitDeck%200.5.3%20for%20Windows-1677FF?style=for-the-badge&logo=windows11&logoColor=white" alt="Download GitDeck 0.5.3 for Windows x64" />
+</a>
+<a href="https://github.com/b0yblake/Git-Deck/releases/download/v0.5.3/GitDeck-0.5.3-amd64.deb">
+  <img src="https://img.shields.io/badge/Download-GitDeck%200.5.3%20for%20Linux-E95420?style=for-the-badge&logo=linux&logoColor=white" alt="Download GitDeck 0.5.3 for Linux x64 (.deb)" />
 </a>
 
 <br />
 
 [Website](https://b0yblake.github.io/Git-Deck/)
-· [Release page](https://github.com/b0yblake/Git-Deck/releases/tag/v0.5.2)
+· [Release page](https://github.com/b0yblake/Git-Deck/releases/tag/v0.5.3)
 · [Quick start](#quick-start)
 · [Features](#core-features)
 · [Privacy](#privacy-and-safety)
 · [Build from source](#build-from-source)
 
 ![Windows 10/11 x64](https://img.shields.io/badge/Windows-10%2F11%20x64-0078D6)
+![Linux x64 .deb](https://img.shields.io/badge/Linux-x64%20.deb-E95420)
 ![Local first](https://img.shields.io/badge/local--first-no%20account-2EA44F)
 ![No telemetry](https://img.shields.io/badge/telemetry-none-2EA44F)
-![Version](https://img.shields.io/badge/version-0.5.2-555555)
+![Version](https://img.shields.io/badge/version-0.5.3-555555)
 
 <img src="docs/assets/gitdeck-mosaic.png" alt="GitDeck showing three live terminal sessions in the Grid layout" />
 
@@ -57,13 +61,16 @@ normally and can, of course, change a repository.
 ## Install GitDeck
 
 > [!NOTE]
-> GitDeck requires **Windows 10 or 11 on x64**. A normal installation does not
-> require Node.js or Git. Windows PowerShell and Command Prompt are built in;
-> Git Bash, PowerShell 7, and WSL appear when they are installed on your PC.
+> GitDeck runs on **Windows 10 or 11 on x64** and on **x64 Linux distributions
+> based on Debian or Ubuntu**. A normal installation does not require Node.js
+> or Git. Windows PowerShell and Command Prompt are built in; Git Bash,
+> PowerShell 7, and WSL appear when they are installed on your PC. On Linux,
+> GitDeck offers Bash, Zsh, and Fish when they are installed, with your login
+> shell first.
 
-### Recommended: EXE installer
+### Windows: EXE installer (recommended)
 
-1. [Download `GitDeck-Setup-0.5.2-x64.exe`](https://github.com/b0yblake/Git-Deck/releases/download/v0.5.2/GitDeck-Setup-0.5.2-x64.exe).
+1. [Download `GitDeck-Setup-0.5.3-x64.exe`](https://github.com/b0yblake/Git-Deck/releases/download/v0.5.3/GitDeck-Setup-0.5.3-x64.exe).
 2. Open the downloaded file. Keep the default
    `%LOCALAPPDATA%\Programs\GitDeck` folder or choose another location.
 3. Launch **GitDeck** from the Start menu or desktop shortcut.
@@ -75,14 +82,14 @@ normally and can, of course, change a repository.
 > if you want to check the file before opening it.
 
 <details>
-<summary><strong>Managed or silent installation with MSI</strong></summary>
+<summary><strong>Windows: managed or silent installation with MSI</strong></summary>
 
 Download
-[`GitDeck-Setup-0.5.2-x64.msi`](https://github.com/b0yblake/Git-Deck/releases/download/v0.5.2/GitDeck-Setup-0.5.2-x64.msi),
+[`GitDeck-Setup-0.5.3-x64.msi`](https://github.com/b0yblake/Git-Deck/releases/download/v0.5.3/GitDeck-Setup-0.5.3-x64.msi),
 then run:
 
 ```powershell
-msiexec /i .\GitDeck-Setup-0.5.2-x64.msi /qn
+msiexec /i .\GitDeck-Setup-0.5.3-x64.msi /qn
 ```
 
 The MSI wraps the same per-user installer as the EXE. Uninstall GitDeck from
@@ -91,26 +98,46 @@ not `msiexec /x` inventory.
 
 </details>
 
+### Linux: .deb package
+
+1. [Download `GitDeck-0.5.3-amd64.deb`](https://github.com/b0yblake/Git-Deck/releases/download/v0.5.3/GitDeck-0.5.3-amd64.deb).
+2. Install it with `apt`, which also installs the libraries GitDeck needs:
+
+   ```bash
+   sudo apt install ./GitDeck-0.5.3-amd64.deb
+   ```
+
+3. Launch **GitDeck** from your application menu, or run `gitdeck` in a terminal.
+
+The package installs GitDeck to `/opt/GitDeck`. Remove it with
+`sudo apt remove gitdeck`.
+
 ### Verify the download
 
 <details>
 <summary><strong>Show SHA-256 verification steps</strong></summary>
 
-PowerShell can calculate the SHA-256 digest without installing another tool:
+Every release includes `GitDeck-0.5.3-checksums.txt`, which lists the SHA-256
+digest of each installer. Download it from the
+[release page](https://github.com/b0yblake/Git-Deck/releases/tag/v0.5.3) into
+the same folder as the installer.
+
+On Windows, PowerShell can calculate the digest without installing another tool:
 
 ```powershell
-(Get-FileHash .\GitDeck-Setup-0.5.2-x64.exe -Algorithm SHA256).Hash.ToLower()
+(Get-FileHash .\GitDeck-Setup-0.5.3-x64.exe -Algorithm SHA256).Hash.ToLower()
 ```
 
-Compare the result with the digest published by GitHub for the v0.5.2 assets:
+Compare the result with the matching line in the checksums file.
 
-| File | Expected SHA-256 |
-| --- | --- |
-| `GitDeck-Setup-0.5.2-x64.exe` | `0a94481576be01d32f357aa7282a4830262140ce89865fec3f9fd7290bef3b1f` |
-| `GitDeck-Setup-0.5.2-x64.msi` | `68d252e47424cddda2fbc7a474f88df75458ed4819a13a4988b5a805794948d6` |
+On Linux, `sha256sum` checks the downloaded package against the list:
+
+```bash
+sha256sum --ignore-missing -c GitDeck-0.5.3-checksums.txt
+```
 
 If the values differ, do not run the installer. Delete it and download a new
-copy from the [official release page](https://github.com/b0yblake/Git-Deck/releases/tag/v0.5.2).
+copy from the [official release page](https://github.com/b0yblake/Git-Deck/releases/tag/v0.5.3).
 
 </details>
 
@@ -183,6 +210,9 @@ not rerun unless you enable that option in Settings.
 
 ### Windows shortcuts
 
+These shortcuts use Windows Explorer and `.lnk` files, so they are available on
+Windows only.
+
 - **Open a folder:** after GitDeck has been launched once from an installed
   build, hold `Shift` and right-click a folder or the background inside it,
   then choose **Open in GitDeck**.
@@ -198,12 +228,15 @@ not rerun unless you enable that option in Settings.
 - **File → Port…** lists TCP listeners, bound UDP endpoints, and their owning
   processes. Termination is selected explicitly, confirmed, and revalidated.
   GitDeck refuses its own process, Windows PIDs 0 and 4, cross-session targets,
-  and any target whose identity it cannot verify.
+  and any target whose identity it cannot verify. On Linux it reads listeners
+  with `ss` and `/proc`, and refuses PID 1 and processes owned by another user.
 
 ## Supported shells
 
-GitDeck detects known shells from their standard Windows locations and only
-shows profiles that are available.
+GitDeck detects known shells from their standard locations and only shows
+profiles that are available.
+
+**Windows**
 
 | Shell | Availability |
 | --- | --- |
@@ -212,6 +245,16 @@ shows profiles that are available.
 | **Git Bash** | Install [Git for Windows](https://git-scm.com/download/win). |
 | **PowerShell 7** | Install PowerShell 7 for a modern `pwsh` profile. |
 | **WSL** | Enable Windows Subsystem for Linux and install a distribution. |
+
+**Linux**
+
+| Shell | Availability |
+| --- | --- |
+| **Bash** | Included with most distributions. |
+| **Zsh** | Install the `zsh` package. |
+| **Fish** | Install the `fish` package. |
+
+On Linux, the shell named in `$SHELL` is listed first and becomes the default.
 
 ## Keyboard shortcuts
 
@@ -225,9 +268,10 @@ shows profiles that are available.
 ## Privacy and safety
 
 - **No account or telemetry.** Settings, workspaces, and operational logs stay
-  on your PC. Terminal input and output are not logged.
+  on your computer. Terminal input and output are not logged.
 - **Your data survives uninstall.** By default it remains under
-  `%APPDATA%\GitDeck`, so reinstalling can find it. To remove saved data, delete
+  `%APPDATA%\GitDeck` on Windows or `~/.config/GitDeck` on Linux, so
+  reinstalling can find it. To remove saved data, delete
   that folder and any custom data folder you selected; workspace `.lnk` files
   you created are separate and can be deleted like normal shortcuts.
 - **The data folder is movable.** Choose another folder in Settings. GitDeck
@@ -275,7 +319,8 @@ in any other shell.
 
 GitDeck only lists shells it detects in standard install locations. Install the
 shell, restart GitDeck, and check the menu again. Windows PowerShell and Command
-Prompt should already be present on supported Windows versions.
+Prompt should already be present on supported Windows versions. On Linux,
+GitDeck looks for Bash, Zsh, and Fish in `/usr/bin` and `/bin`.
 
 </details>
 
@@ -297,6 +342,7 @@ Useful project commands:
 | `npm run ci` | Run type checking, lint, and the complete Vitest suite. |
 | `npm run build` | Create the production Electron bundles. |
 | `npm run package` | Build the Windows EXE, MSI, and local checksums file. |
+| `npm run package:deb` | Build the Linux `.deb` package. Run it on Linux; it needs `dpkg-deb`. |
 | `npm run test:e2e` | Exercise the packaged application with Playwright. |
 | `npm run verify:release` | Run the full release verification sequence. |
 
@@ -320,7 +366,8 @@ Architecture decisions, test contracts, and implementation history live in
 
 **Spend less time finding terminals. Spend more time using them.**
 
-[Download GitDeck 0.5.2](https://github.com/b0yblake/Git-Deck/releases/download/v0.5.2/GitDeck-Setup-0.5.2-x64.exe)
+[Download for Windows](https://github.com/b0yblake/Git-Deck/releases/download/v0.5.3/GitDeck-Setup-0.5.3-x64.exe)
+· [Download for Linux](https://github.com/b0yblake/Git-Deck/releases/download/v0.5.3/GitDeck-0.5.3-amd64.deb)
 · [View all releases](https://github.com/b0yblake/Git-Deck/releases)
 
 </div>
